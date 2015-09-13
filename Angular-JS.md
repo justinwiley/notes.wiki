@@ -16,8 +16,22 @@
 
 
 ### Controllers, application behavior
+```
+myStore = app.controller('MyStore', function() {
+  this.products = products;
+});
+
+var products = [
+  {
+    name: 'snakeoil',
+    price: 50000
+  }
+];
+```
 
 ### Expressions, conditional display of data...when you cant use directives
+
+ - `<h3>{{product.name}}</h3>`
 
 ### Filters
  - filters the output of expressions for formating, `{{product.price | currency}}`...`{{ data* | filter:options }}`
