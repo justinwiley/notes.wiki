@@ -7,7 +7,7 @@
  - ng-show, ng-hide - only show element if value is true, converse for hide `<div 
  - ng-repeat, `<div ng-repeat='product in store.products' class='product'>`
  - ng-src, pull in images, external files after browser load ... `<img ng-src='images/{{filename}} \>` or `<img ng-src='product.images[0]' />`
- - ng-init, add initial state to something in current scope ... `<section ng-init='tab=1">`
+ - ng-init, add initial state to something in current scope ... `<section ng-init='tab=1">`.  Prefer init in controller wherever possible.
  - ng-class, conditionally assign css class ... `<li ng-class="{ active:tab === 1 }">`
  - ng-click, change state on click ... `<a href ng-click="tab = 3">Reviews</a>`
 
