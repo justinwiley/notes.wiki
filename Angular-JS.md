@@ -59,7 +59,7 @@ app.directive('productTitle', function() {
 ```html
 <h3>
   {{product.name}}
-  <em class="pull-right">{{product.price | currency}}</em>
+  <em class="pull-right">${{product.price | currency}}</em>  
 </h3>
 ```
  - Attribute directive - good for mixing behavior, like tooltips
@@ -68,7 +68,15 @@ app.directive('productTitle', function() {
 
 ### Modules, Angular's module pattern, where application components live
 
+```javascript```
+(function(){  //wrap in closure
+ 
+  var app = app.module('SomeCamelCasedModuleName', ['anotherModuleThisOneDependsOn'] {
+  });
 
+  app.controller...
+
+```
 
 ### Controllers, application behavior
 ```javascript
@@ -99,4 +107,33 @@ var products = [
  - limitTo - `{{'Long Title' | limitTo: 5}}` ... `{{'production in store.products' | limitTo:3}}`
  - orderBy - `{{'product in store.products' | orderBy:'-price'}}`
  - json - `{{review | json}}`
+
+### Services
+
+Services do various things:
+- $http - communicate with server, serialize requests to json, responses to javascript objects
+
+```javascript
+$http({method: 'GET', url: '/products.json'});
+//or
+$http.get('/products.json', {apiKey: 'mykey'});
+
+//returns promise with .success() or .error()
+```
+
+- $log - log to console
+
+Angular has an interesting notion of Dependency Injection, for example when using services:
+
+```javascript
+app.controller('SomeController', ['$http', '$log', function($http, $log) {
+  var store = this;
+  store.products = [];
+  $log('getting something');
+  $http.get('something').success(function(data){
+    store.products = data;
+  });
+}]);
+```
+
 
